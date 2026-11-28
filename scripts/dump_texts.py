@@ -439,9 +439,7 @@ def _address_flow(w: _Writer) -> None:
     w.item("YASNO is down", _plain(lambda t: t.SOURCE_DOWN))
 
     lookups = {
-        "bank detected, one district": BankLookup(
-            "left", BankStatus.AUTO, ("Дарницький",), "left"
-        ),
+        "bank detected, one district": BankLookup("left", BankStatus.AUTO, ("Дарницький",), "left"),
         "bank detected, two districts": BankLookup(
             "right", BankStatus.AUTO, ("Печерський", "Шевченківський"), "right"
         ),

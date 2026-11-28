@@ -59,8 +59,7 @@ def make_v4_db(path: Path) -> None:
             raw.executescript(MIGRATIONS[version])
         raw.execute("INSERT INTO users VALUES (1, ?, ?)", (stamp, SETTINGS))
         raw.execute(
-            "INSERT INTO addresses VALUES (1, 'вул. Пчілки Олени', '1', 450, '57.1', "
-            "'left', ?)",
+            "INSERT INTO addresses VALUES (1, 'вул. Пчілки Олени', '1', 450, '57.1', 'left', ?)",
             (resolved,),
         )
         raw.execute("INSERT INTO pinned VALUES (1, 100, '2026-10-13', 'h1', '', 'schedule', 'uk')")

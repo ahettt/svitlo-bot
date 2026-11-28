@@ -168,9 +168,7 @@ async def test_v1_database_upgrades_with_every_row_kept(db_path: Path) -> None:
         assert await repo.get_settings(1) == {"remind_minutes": 15}
     assert table_rows(db_path) == {
         **V1_ROWS,
-        "addresses": [
-            (1, 1, 1, None, "вул. Пчілки Олени", "1", 450, "57.1", "right", STAMP, 1, 1)
-        ],
+        "addresses": [(1, 1, 1, None, "вул. Пчілки Олени", "1", 450, "57.1", "right", STAMP, 1, 1)],
         "pinned": [(1, 100, "2026-10-13", "h1", "", "schedule", "ru")],
         "deliveries": [(f"{key}:a1", chat, at) for key, chat, at in V1_ROWS["deliveries"]],
     }

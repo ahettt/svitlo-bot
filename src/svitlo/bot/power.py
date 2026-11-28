@@ -7,16 +7,17 @@ reads them; `power_status` combines them, `status_line` words it for the «💡�
 with `plan_now`, show times with `clock_text` and start a line with a reason through
 `capitalized`.
 
-The rules, as decided on 2026-10-24:
-- DTEK's records leave scheduled outages out, so no record means power only together with
-  the plan: «🟢 Свет есть» needs fresh data, no record and the plan on right now. With the
-  plan off, possible or unknown, or on an emergency day, the line says that instead.
+The rules mirror DTEK's own page for the house:
+- DTEK registers every outage at the house, scheduled ones included (as «stabilization»
+  records), and drops a record at its estimated end. So fresh data without an open record
+  means power: «🟢 Свет есть». The schedule is not mixed in; it only follows the lines that
+  have no usable DTEK answer.
 - Data is fresh while the last answer for the street is less than `STALE_AFTER` old. A
   stale row (its line tells the time of the last data), a house DTEK does not know or does
   not watch, or no row at all (also with the kill switch off) give a «❔» line and the plan
   on a line of its own.
-- The pin line exists only for an open record that is no stabilization, or for such a
-  record whose estimated end passed (``expired_unclear``); it carries no clock.
+- The pin line exists only for an open record that is no stabilization; it carries no
+  clock.
 
 Every interval is real time (`timeutil.elapsed`); slots are on the Kyiv wall clock, so the
 repeated hour of a DST change reads one slot twice.
@@ -46,8 +47,8 @@ STALE_AFTER = timedelta(minutes=30)
 """A street's last DTEK answer this old or older is stale: never «свет есть» from it."""
 MAX_PIN_UNITS = 120
 """The longest pin line in UTF-16 units; it sits outside the day body's budget."""
-_NO_RECORD = frozenset({Phase.NONE, Phase.CLOSED})
-"""Phases in which a house holds no record."""
+_NO_RECORD = frozenset({Phase.NONE, Phase.CLOSED, Phase.EXPIRED_UNCLEAR})
+"""Phases in which a house holds no open record: none yet, closed, or gone at its ETA."""
 _NEAR = timedelta(hours=12)
 """A time on another Kyiv day than now still shows as HH:MM when this close."""
 _ELLIPSIS = "…"
@@ -58,12 +59,7 @@ class PowerKind(StrEnum):
 
     OUTAGE = "outage"  # an open record, not a stabilization one
     STABILIZATION = "stabilization"  # an open stabilization record: a scheduled outage
-    EXPIRED = "expired"  # the record vanished near or after its estimated end
-    ON = "on"  # no record and the plan on: the only «свет есть»
-    PLAN_OFF = "plan_off"  # no record, the plan off
-    PLAN_POSSIBLE = "plan_possible"  # no record, a possible outage by the plan
-    PLAN_UNKNOWN = "plan_unknown"  # no record, no schedule published for now
-    EMERGENCY = "emergency"  # no record on an emergency day
+    ON = "on"  # fresh data and no open record: the only «свет есть»
     UNKNOWN_HOUSE = "unknown_house"  # DTEK has no such street or house, or several
     NOT_WATCHED = "not_watched"  # DTEK keeps no status for the house (ОСББ/ЖЕК)
     NO_DATA = "no_data"  # no row: never polled, or the kill switch is off
@@ -90,7 +86,7 @@ class PlanNow:
 @dataclass(frozen=True, slots=True)
 class PowerStatus:
     """What `power_status` found at ``now``: the kind, the plan, the record of the kinds
-    that have one (outage, stabilization, expired) and the time of DTEK's data."""
+    that have one (outage, stabilization) and the time of DTEK's data."""
 
     kind: PowerKind
     plan: PlanNow
@@ -143,11 +139,9 @@ def power_status(
         stabilization = found.outage_class is OutageClass.STABILIZATION
         kind = PowerKind.STABILIZATION if stabilization else PowerKind.OUTAGE
         return PowerStatus(kind, plan, now, found, as_of)
-    if found is not None and dtek.state.phase is Phase.EXPIRED_UNCLEAR:
-        return PowerStatus(PowerKind.EXPIRED, plan, now, found, as_of)
-    if dtek.state.phase not in _NO_RECORD:  # a held phase without its record: not "no record"
+    if dtek.state.phase not in _NO_RECORD:  # an open phase without its record: not "no record"
         return PowerStatus(PowerKind.STALE, plan, now, as_of=as_of)
-    return PowerStatus(_without_record(plan), plan, now, as_of=as_of)
+    return PowerStatus(PowerKind.ON, plan, now, as_of=as_of)
 
 
 def plan_now(
@@ -196,18 +190,12 @@ def status_line(status: PowerStatus, t: Texts) -> str:
 
 def pin_line(status: PowerStatus, t: Texts) -> str | None:
     """The pinned message's line, or None: only for an open record that is no
-    stabilization, or for such a record whose estimated end passed. At most
-    `MAX_PIN_UNITS` UTF-16 units, cut with «…»."""
+    stabilization. At most `MAX_PIN_UNITS` UTF-16 units, cut with «…»."""
     found = status.record
-    if found is None or found.outage_class is OutageClass.STABILIZATION:
+    if status.kind is not PowerKind.OUTAGE or found is None:
         return None
     reason = capitalized(_reason(found, t))
-    if status.kind is PowerKind.OUTAGE:
-        line = t.POWER_PIN.format(reason=reason, eta=_eta(found, status.now, t))
-    elif status.kind is PowerKind.EXPIRED:
-        line = t.POWER_PIN_EXPIRED.format(reason=reason, ended=_ended(found, status.now, t))
-    else:
-        return None
+    line = t.POWER_PIN.format(reason=reason, eta=_eta(found, status.now, t))
     return _cap(line, MAX_PIN_UNITS)
 
 
@@ -280,19 +268,6 @@ def _run_end(
     return None
 
 
-def _without_record(plan: PlanNow) -> PowerKind:
-    if plan.emergency:
-        return PowerKind.EMERGENCY
-    match plan.state:
-        case SlotState.ON:
-            return PowerKind.ON
-        case SlotState.OFF:
-            return PowerKind.PLAN_OFF
-        case SlotState.POSSIBLE:
-            return PowerKind.PLAN_POSSIBLE
-    return PowerKind.PLAN_UNKNOWN
-
-
 def _line(status: PowerStatus, t: Texts) -> str:
     """The line of `status` without the freshness and the plan line."""
     now = status.now
@@ -306,18 +281,8 @@ def _line(status: PowerStatus, t: Texts) -> str:
             )
         case PowerKind.STABILIZATION:
             return t.POWER_STABILIZATION.format(eta=_eta(_record(status), now, t))
-        case PowerKind.EXPIRED:
-            return t.POWER_EXPIRED.format(ended=capitalized(_ended(_record(status), now, t)))
         case PowerKind.ON:
             return t.POWER_ON
-        case PowerKind.PLAN_OFF:
-            return t.POWER_PLAN_OFF.format(until=_until(status.plan, now, t))
-        case PowerKind.PLAN_POSSIBLE:
-            return t.POWER_PLAN_POSSIBLE.format(until=_until(status.plan, now, t))
-        case PowerKind.PLAN_UNKNOWN:
-            return t.POWER_PLAN_UNKNOWN
-        case PowerKind.EMERGENCY:
-            return t.POWER_EMERGENCY
         case PowerKind.UNKNOWN_HOUSE:
             return t.POWER_UNKNOWN_HOUSE
         case PowerKind.NOT_WATCHED:
@@ -362,12 +327,6 @@ def _eta(found: DtekRecord, now: datetime, t: Texts) -> str:
     if found.end_est is None:
         return ""
     return t.POWER_ETA.format(time=clock_text(found.end_est, now, t))
-
-
-def _ended(found: DtekRecord, now: datetime, t: Texts) -> str:
-    if found.end_est is None:
-        return t.POWER_ENDED["gone"]
-    return t.POWER_ENDED["eta"].format(time=clock_text(found.end_est, now, t))
 
 
 def _until(plan: PlanNow, now: datetime, t: Texts) -> str:

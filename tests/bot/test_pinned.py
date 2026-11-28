@@ -34,7 +34,7 @@ from svitlo.bot.pinned import (
     shown_days,
     under_emergency,
 )
-from svitlo.bot.power import STALE_AFTER, PowerKind, pin_line, power_status
+from svitlo.bot.power import STALE_AFTER, PowerKind, power_status
 from svitlo.bot.render import (
     RenderStyle,
     address_name_html,
@@ -2076,14 +2076,6 @@ async def store_dtek(
     return row
 
 
-def line_of(phase: Phase, found: DtekRecord, now: datetime = NOW, lang: Lang = "ru") -> str:
-    """The pin line of a fresh row with this record (`power.pin_line`)."""
-    row = DtekStatus(HOME, DtekMatch.OK, now, HouseState(phase, found), now, now)
-    line = pin_line(power_status(row, make_day(), None, now), tx(lang))
-    assert line is not None
-    return line
-
-
 async def test_shown_days_of_an_address_carry_its_dtek_row(repo: Repo) -> None:
     row = await store_dtek(repo)
     other = await add_address(repo, CHAT, "2")
@@ -2133,10 +2125,11 @@ async def test_each_change_of_the_record_edits_the_line_once(
     await manager.refresh(CHAT, NOW)
     bot.requests.clear()
     moved = replace(ACCIDENT, end_est=datetime(2026, 10, 13, 13, 0, tzinfo=KYIV))
+    # The record opens, then vanishes at its ETA: the line goes with it, and closing it
+    # afterwards changes nothing.
     steps = [
         (Phase.OPEN, moved, "🔴 Авария (ДТЭК): света нет, ориентировочно до 13:00"),
-        (Phase.EXPIRED_UNCLEAR, moved, line_of(Phase.EXPIRED_UNCLEAR, moved)),
-        (Phase.CLOSED, moved, None),
+        (Phase.EXPIRED_UNCLEAR, moved, None),
     ]
 
     for phase, found, line in steps:
@@ -2148,7 +2141,9 @@ async def test_each_change_of_the_record_edits_the_line_once(
         await manager.refresh(CHAT, NOW)
         assert bot.calls == [], phase
 
-    assert "13:00" in steps[1][2] and steps[1][2].startswith("❔ Авария (ДТЭК): ")
+    await store_dtek(repo, Phase.CLOSED, moved)
+    await manager.refresh(CHAT, NOW)
+    assert bot.calls == []
 
 
 @pytest.mark.parametrize(
@@ -2391,9 +2386,9 @@ def test_as_emergency_suspends_a_published_day_under_its_own_plan() -> None:
     assert as_emergency(as_emergency(ShownDays(today))) == as_emergency(ShownDays(today))
 
 
-def test_under_a_channel_emergency_the_light_check_never_says_power_by_the_plan() -> None:
-    """Release gate S1: the plan says on at noon, DTEK has no record, but the channel says
-    the schedule does not apply: «⚠️ Экстренные отключения», never «🟢 Свет есть»."""
+def test_a_channel_emergency_does_not_override_dtek_s_answer_for_the_house() -> None:
+    """The channel announces emergency shutdowns; the light check still follows DTEK's
+    page for the house, which lists an emergency outage as a record of its own."""
     on_all_day = make_day(off=[])
     noon = NOW.replace(hour=12)
     row = DtekStatus(HOME, DtekMatch.OK, noon, HouseState(), noon, noon)
@@ -2404,7 +2399,8 @@ def test_under_a_channel_emergency_the_light_check_never_says_power_by_the_plan(
 
     assert power_status(row, plain.today, plain.planned_today, noon).kind is PowerKind.ON
     status = power_status(row, overlaid.today, overlaid.planned_today, noon)
-    assert status.kind is PowerKind.EMERGENCY
+    assert status.kind is PowerKind.ON
+    assert status.plan.emergency  # the pinned message still shows the emergency view
     assert under_emergency(plain, "right", [replace(record, active=False)]) == plain
 
 

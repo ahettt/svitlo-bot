@@ -496,39 +496,7 @@ class Texts:
         uk="⚫ ДТЕК підтверджує: відключення за графіком{eta}",
         ru="⚫ ДТЭК подтверждает: отключение по графику{eta}",
     )
-    # A record gone near or after its estimated end: it may come back with a new one.
-    # {ended} is POWER_ENDED: capitalized in POWER_EXPIRED, which it starts, as given in
-    # POWER_PIN_EXPIRED.
-    POWER_ENDED = Tr(
-        uk={"eta": "орієнтовний час ({time}) минув", "gone": "запис про відключення зник"},
-        ru={
-            "eta": "ориентировочное время ({time}) истекло",
-            "gone": "запись об отключении пропала",
-        },
-    )
-    POWER_EXPIRED = Tr(
-        uk="❔ {ended}, закінчення ще не підтверджено",
-        ru="❔ {ended}, окончание пока не подтверждено",
-    )
     POWER_ON = Tr(uk="🟢 Світло є", ru="🟢 Свет есть")
-    POWER_PLAN_OFF = Tr(
-        uk="⚫ За графіком світла немає{until}", ru="⚫ По графику света нет{until}"
-    )
-    POWER_PLAN_POSSIBLE = Tr(
-        uk="❔ За графіком можливе відключення{until}; аварій за адресою немає",
-        ru="❔ По графику возможно отключение{until}; аварий по адресу нет",
-    )
-    # No record while no schedule is published for now: no claim that power is on.
-    POWER_PLAN_UNKNOWN = Tr(
-        uk="❔ ДТЕК не реєструє аварій за адресою, але даних про графік немає",
-        ru="❔ ДТЭК не регистрирует аварий по адресу, но данных о графике нет",
-    )
-    POWER_EMERGENCY = Tr(
-        uk="⚠️ Екстрені відключення: графік не діє; ДТЕК за адресою відключення не показує",
-        ru=(
-            "⚠️ Экстренные отключения: график не действует; ДТЭК по адресу отключения не показывает"
-        ),
-    )
     # Without a usable DTEK answer the line says why, and POWER_PLAN follows on its own line.
     POWER_UNKNOWN_HOUSE = Tr(uk="❔ ДТЕК не знає цього будинку", ru="❔ ДТЭК не знает этот дом")
     # DTEK keeps no status for the house (voluntarily, cek) and sends users to its ОСББ/ЖЕК.
@@ -575,10 +543,6 @@ class Texts:
     # it changes only with the record.
     POWER_PIN = Tr(
         uk="🔴 {reason} (ДТЕК): світла немає{eta}", ru="🔴 {reason} (ДТЭК): света нет{eta}"
-    )
-    POWER_PIN_EXPIRED = Tr(
-        uk="❔ {reason} (ДТЕК): {ended}, закінчення ще не підтверджено",
-        ru="❔ {reason} (ДТЭК): {ended}, окончание пока не подтверждено",
     )
 
     # --- Settings menu (bot/menu.py, handlers/settings.py) ------------------------

@@ -3034,9 +3034,9 @@ ACCIDENT = DtekRecord(
     "2",
     OutageClass.ACCIDENT,
 )
-# The literal answers (ru) with these rows and plans at 08:00: the primary, 53.1, is off by
-# the plan 07:00-10:00 and DTEK has no record; «💼 Работа», 22.1, has an open accident.
-HOME_OFF = "⚫ По графику света нет до 10:00 (ДТЭК, 07:55)"
+# The literal answers (ru) with these rows and plans at 08:00: the primary, 53.1, has no
+# DTEK record (whatever its plan says); «💼 Работа», 22.1, has an open accident.
+HOME_ON = "🟢 Свет есть (ДТЭК, 07:55)"
 WORK_ACCIDENT = "🔴 Света нет — авария, с 07:30, ориентировочно до 11:30 (ДТЭК, 07:55)"
 
 
@@ -3133,7 +3133,7 @@ async def test_every_trigger_answers_with_the_light_check(
     assert (action.chat_id, action.action) == (CHAT, "typing")
     assert check.calls == [[home.id, work.id]]  # the chat's ids, the primary first
     assert answer.text == (
-        f"{tag_of(None)}{HOME_OFF}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
+        f"{tag_of(None)}{HOME_ON}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
     )  # what the check stored
     assert answer.text == await light_answer(repo)
     assert answer.parse_mode == "HTML"
@@ -3154,7 +3154,7 @@ async def test_the_old_statistics_button_gets_the_light_answer(
 
     answer = bot.requests[-1]
     assert isinstance(answer, SendMessage)
-    assert HOME_OFF in answer.text and WORK_ACCIDENT in answer.text
+    assert HOME_ON in answer.text and WORK_ACCIDENT in answer.text
     assert [b.text for b in answer.reply_markup.keyboard[1]] == [
         texts.BTN_LIGHT,
         texts.BTN_SETTINGS,
@@ -3170,7 +3170,7 @@ async def test_light_with_two_addresses_answers_two_tagged_lines(
     await send(light_dispatcher(bot, repo, yasno, check), bot, "/light")
 
     home_block, work_block = bot.requests[-1].text.split("\n\n")
-    assert home_block.split("\n") == [f"<b>{texts.ADDRESS_NAME_DEFAULT}</b>", HOME_OFF]
+    assert home_block.split("\n") == [f"<b>{texts.ADDRESS_NAME_DEFAULT}</b>", HOME_ON]
     assert work_block.split("\n") == [f"<b>{WORK}</b>", WORK_ACCIDENT]
 
 
@@ -3183,7 +3183,7 @@ async def test_a_single_address_has_no_name_line(
 
     await send(light_dispatcher(bot, repo, yasno, check), bot, "/light")
 
-    assert bot.requests[-1].text == HOME_OFF
+    assert bot.requests[-1].text == HOME_ON
     assert check.calls == [[home.id]]
 
 
@@ -3223,7 +3223,7 @@ async def test_a_slow_check_falls_back_to_the_stored_state(
     await send(light_dispatcher(bot, repo, yasno, check), bot, "/light")
 
     assert bot.calls == [SendChatAction, SendMessage]
-    assert bot.requests[-1].text == f"{tag_of(None)}{HOME_OFF}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
+    assert bot.requests[-1].text == f"{tag_of(None)}{HOME_ON}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
     assert check.calls == [[home.id, work.id]]
     (logged,) = [r for r in caplog.records if r.name == "svitlo.bot.handlers.light"]
     assert "stored" in logged.getMessage()
@@ -3244,7 +3244,7 @@ async def test_a_failing_check_falls_back_to_the_stored_state(
 
     await send(light_dispatcher(bot, repo, yasno, check), bot, "/light")
 
-    assert bot.requests[-1].text == f"{tag_of(None)}{HOME_OFF}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
+    assert bot.requests[-1].text == f"{tag_of(None)}{HOME_ON}\n\n{tag_of(WORK)}{WORK_ACCIDENT}"
     assert "RuntimeError" in caplog.text
     assert str(CHAT) not in caplog.text
 
@@ -3303,19 +3303,18 @@ async def test_a_ukrainian_chat_gets_the_light_check_in_ukrainian(
 
     answer = bot.requests[-1]
     assert answer.text == (
-        f"<b>{UK.ADDRESS_NAME_DEFAULT}</b>\n⚫ За графіком світла немає до 10:00 (ДТЕК, 07:55)"
+        f"<b>{UK.ADDRESS_NAME_DEFAULT}</b>\n🟢 Світло є (ДТЕК, 07:55)"
         f"\n\n<b>{WORK}</b>\n🔴 Світла немає — аварія, з 07:30, орієнтовно до 11:30 (ДТЕК, 07:55)"
     )
     assert answer.text == await light_answer(repo, UK)
     assert answer.reply_markup == keyboards.main_menu(UK)
 
 
-async def test_a_channel_emergency_turns_the_plans_power_into_the_emergency_line(
+async def test_a_channel_emergency_does_not_override_dtek_s_answer(
     bot, repo: Repo, yasno: YasnoClient, clock: Clock
 ) -> None:
-    """Release gate S1: DTEK's channel announced Kyiv-wide emergency shutdowns that YASNO
-    does not report yet. The plan says on and DTEK has no record, yet the schedule does not
-    apply: never «🟢 Свет есть»."""
+    """DTEK's channel announced Kyiv-wide emergency shutdowns. The light check still
+    mirrors DTEK's page for the house: no record there means power."""
     home = await add_address(repo, CHAT, 900, LESI, "5", "53.1")
     await store_plan(repo, "53.1")  # on all day
     record = EmergencyRecord("kyiv", True, "on", NOW - timedelta(hours=1), None, "dtek_ua/4601")
@@ -3326,7 +3325,7 @@ async def test_a_channel_emergency_turns_the_plans_power_into_the_emergency_line
     await send(dp, bot, "/light")
 
     freshness = texts.POWER_FRESHNESS.format(time="07:55")
-    assert bot.requests[-1].text == texts.POWER_EMERGENCY + freshness
+    assert bot.requests[-1].text == texts.POWER_ON + freshness
     await repo.set_emergency_state(replace(record, active=False, kind="off", ended_at=NOW))
     await send(dp, bot, "/light")
     assert bot.requests[-1].text == texts.POWER_ON + freshness  # the emergency is over

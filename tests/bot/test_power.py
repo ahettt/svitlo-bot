@@ -136,7 +136,8 @@ def test_an_open_stabilization_record_confirms_the_schedule() -> None:
     assert pin_line(status, RU) is None
 
 
-def test_an_expired_record_is_unclear() -> None:
+def test_a_record_gone_at_its_estimated_end_means_power() -> None:
+    # DTEK drops a record at its ETA; the page then shows no record, so neither does the bot.
     now = kyiv(15)
     status = power_status(
         dtek(Phase.EXPIRED_UNCLEAR, record(), checked_at=kyiv(14, 58), dtek_updated_at=None),
@@ -144,19 +145,10 @@ def test_an_expired_record_is_unclear() -> None:
         None,
         now,
     )
-    assert status.kind is PowerKind.EXPIRED
-    assert line(status, UK) == (
-        "❔ Орієнтовний час (14:51) минув, закінчення ще не підтверджено (ДТЕК, 14:58)"
-    )
-    assert line(status, RU) == (
-        "❔ Ориентировочное время (14:51) истекло, окончание пока не подтверждено (ДТЭК, 14:58)"
-    )
-    assert pin_line(status, UK) == (
-        "❔ Аварія (ДТЕК): орієнтовний час (14:51) минув, закінчення ще не підтверджено"
-    )
-    assert pin_line(status, RU) == (
-        "❔ Авария (ДТЭК): ориентировочное время (14:51) истекло, окончание пока не подтверждено"
-    )
+    assert status.kind is PowerKind.ON
+    assert line(status, UK) == "🟢 Світло є (ДТЕК, 14:58)"
+    assert line(status, RU) == "🟢 Свет есть (ДТЭК, 14:58)"
+    assert pin_line(status, UK) is None
 
 
 @pytest.mark.parametrize("phase", [Phase.NONE, Phase.CLOSED])
@@ -170,54 +162,36 @@ def test_no_record_and_the_plan_on_say_there_is_power(phase: Phase) -> None:
     assert pin_line(status, RU) is None
 
 
-def test_no_record_and_the_plan_off_say_the_schedule() -> None:
-    status = power_status(dtek(checked_at=kyiv(14, 50)), PLAN, None, kyiv(15))
-    assert status.kind is PowerKind.PLAN_OFF
-    assert line(status, UK) == "⚫ За графіком світла немає до 17:30 (ДТЕК, 11:58)"
-    assert line(status, RU) == "⚫ По графику света нет до 17:30 (ДТЭК, 11:58)"
-    assert pin_line(status, RU) is None
-
-
-def test_no_record_and_a_possible_outage() -> None:
-    status = power_status(dtek(checked_at=kyiv(14, 50)), POSSIBLE_PLAN, None, kyiv(15))
-    assert status.kind is PowerKind.PLAN_POSSIBLE
-    assert line(status, UK) == (
-        "❔ За графіком можливе відключення до 17:30; аварій за адресою немає (ДТЕК, 11:58)"
-    )
-    assert line(status, RU) == (
-        "❔ По графику возможно отключение до 17:30; аварий по адресу нет (ДТЭК, 11:58)"
-    )
-
-
 @pytest.mark.parametrize(
-    "today",
-    [WAITING, make_day(DayStatus.UNKNOWN, fill=SlotState.UNKNOWN), no_data_day("37.1", TODAY)],
-    ids=["waiting", "unknown", "nothing stored"],
+    ("today", "planned", "now"),
+    [
+        (PLAN, None, kyiv(15)),
+        (POSSIBLE_PLAN, None, kyiv(15)),
+        (WAITING, None, NOON),
+        (make_day(DayStatus.UNKNOWN, fill=SlotState.UNKNOWN), None, NOON),
+        (no_data_day("37.1", TODAY), None, NOON),
+        (EMERGENCY, None, NOON),
+        (EMERGENCY, PLAN, NOON),
+    ],
+    ids=[
+        "plan off",
+        "possible",
+        "waiting",
+        "unknown",
+        "nothing stored",
+        "emergency",
+        "emergency, planned",
+    ],
 )
-def test_no_record_and_no_plan(today: ScheduleDay) -> None:
-    status = power_status(dtek(), today, None, NOON)
-    assert status.kind is PowerKind.PLAN_UNKNOWN
-    assert line(status, UK) == (
-        "❔ ДТЕК не реєструє аварій за адресою, але даних про графік немає (ДТЕК, 11:58)"
-    )
-    assert line(status, RU) == (
-        "❔ ДТЭК не регистрирует аварий по адресу, но данных о графике нет (ДТЭК, 11:58)"
-    )
-
-
-@pytest.mark.parametrize("planned", [None, PLAN], ids=["no plan", "planned on"])
-def test_no_record_on_an_emergency_day(planned: ScheduleDay | None) -> None:
-    status = power_status(dtek(), EMERGENCY, planned, NOON)
-    assert status.kind is PowerKind.EMERGENCY
-    assert status.plan.emergency
-    assert line(status, UK) == (
-        "⚠️ Екстрені відключення: графік не діє; ДТЕК за адресою відключення не показує "
-        "(ДТЕК, 11:58)"
-    )
-    assert line(status, RU) == (
-        "⚠️ Экстренные отключения: график не действует; ДТЭК по адресу отключения не показывает "
-        "(ДТЭК, 11:58)"
-    )
+def test_no_record_means_power_whatever_the_plan(
+    today: ScheduleDay, planned: ScheduleDay | None, now: datetime
+) -> None:
+    # A scheduled outage shows up at DTEK as a stabilization record, so the plan is not
+    # needed to tell power from no power.
+    status = power_status(dtek(checked_at=now - timedelta(minutes=5)), today, planned, now)
+    assert status.kind is PowerKind.ON
+    assert line(status, RU).startswith("🟢 Свет есть")
+    assert pin_line(status, RU) is None
 
 
 @pytest.mark.parametrize("match", [DtekMatch.NO_STREET, DtekMatch.NO_HOUSE, DtekMatch.AMBIGUOUS])
@@ -347,8 +321,9 @@ def test_until_runs_past_midnight_into_tomorrow() -> None:
     now = kyiv(23)
     plan = plan_now(today, None, now, tomorrow=tomorrow)
     assert plan == PlanNow(SlotState.OFF, kyiv(2, day=TOMORROW))
-    status = power_status(dtek(checked_at=kyiv(22, 50)), today, None, now, tomorrow=tomorrow)
-    assert line(status, RU) == "⚫ По графику света нет до 02:00 (ДТЭК, 11:58)"
+    # The plan shows on its own line when there is no usable DTEK answer.
+    status = power_status(None, today, None, now, tomorrow=tomorrow)
+    assert line(status, RU) == "❔ Нет данных ДТЭК\n📅 По графику света нет до 02:00"
 
 
 def test_until_is_midnight_when_tomorrow_turns() -> None:
@@ -375,9 +350,9 @@ def test_until_is_left_out_when_the_end_is_unknown(tomorrow: ScheduleDay | None)
     today = make_day(off=range(slot(22), SLOTS_PER_DAY))
     now = kyiv(23)
     assert plan_now(today, None, now, tomorrow=tomorrow) == PlanNow(SlotState.OFF, None)
-    status = power_status(dtek(checked_at=kyiv(22, 50)), today, None, now, tomorrow=tomorrow)
-    assert line(status, UK) == "⚫ За графіком світла немає (ДТЕК, 11:58)"
-    assert line(status, RU) == "⚫ По графику света нет (ДТЭК, 11:58)"
+    status = power_status(None, today, None, now, tomorrow=tomorrow)
+    assert line(status, UK) == "❔ Немає даних ДТЕК\n📅 За графіком світла немає"
+    assert line(status, RU) == "❔ Нет данных ДТЭК\n📅 По графику света нет"
 
 
 def test_no_outages_reads_as_power_on_all_day() -> None:
@@ -455,23 +430,23 @@ def test_the_stored_day_must_be_the_day_of_now() -> None:
     assert plan_now(PLAN, None, kyiv(0, 30, day=TOMORROW)) == PlanNow()
 
 
-# --- 2026-10-24 04:30-08:00: scheduled off and no DTEK record ------------------------
+# --- A scheduled outage: DTEK shows it as a stabilization record --------------------
 
 
 @CATALOGS
-def test_a_scheduled_outage_without_a_record_is_never_power(t: Texts) -> None:
+def test_a_scheduled_outage_reads_as_dtek_s_stabilization_record(t: Texts) -> None:
     day = date(2026, 10, 24)
     plan = make_day(day=day, off=range(slot(4, 30), slot(8)))
     now = datetime(2026, 10, 24, 5, 0, tzinfo=KYIV)
-    status = power_status(dtek(checked_at=now - timedelta(minutes=4)), plan, None, now)
-    assert status.kind is PowerKind.PLAN_OFF
-    shown = line(status, t)
-    assert not shown.startswith("🟢")
-    assert shown.startswith(
-        {"uk": "⚫ За графіком світла немає до 08:00", "ru": "⚫ По графику света нет до 08:00"}[
-            t.lang
-        ]
+    found = record(
+        OutageClass.STABILIZATION,
+        datetime(2026, 10, 24, 4, 31, tzinfo=KYIV),
+        datetime(2026, 10, 24, 8, 0, tzinfo=KYIV),
     )
+    row = dtek(Phase.OPEN, found, checked_at=now - timedelta(minutes=4))
+    status = power_status(row, plan, None, now)
+    assert status.kind is PowerKind.STABILIZATION
+    assert not line(status, t).startswith("🟢")
 
 
 # --- DST: 2026-10-25, 03:00-03:59 twice ----------------------------------------------
@@ -492,7 +467,7 @@ def test_the_repeated_hour_reads_the_same_wall_clock_slot(now: datetime) -> None
     assert plan.until is not None and plan.until.strftime("%H:%M") == "04:00"
     assert plan.until.fold == 0
     status = power_status(dtek(checked_at=now - timedelta(minutes=5)), DST_PLAN, None, now)
-    assert line(status, RU).startswith("⚫ По графику света нет до 04:00")
+    assert status.plan == plan
 
 
 def test_freshness_is_real_time_across_the_repeated_hour() -> None:
@@ -501,7 +476,7 @@ def test_freshness_is_real_time_across_the_repeated_hour() -> None:
     fresh = dtek(checked_at=utc(0, 50).astimezone(KYIV), dtek_updated_at=None)
     # The first 03:20 is 50 real minutes before: stale, though the wall clock says 10 minutes.
     stale = dtek(checked_at=utc(0, 20).astimezone(KYIV), dtek_updated_at=None)
-    assert power_status(fresh, DST_PLAN, None, now).kind is PowerKind.PLAN_OFF
+    assert power_status(fresh, DST_PLAN, None, now).kind is PowerKind.ON
     assert power_status(stale, DST_PLAN, None, now).kind is PowerKind.STALE
     assert line(power_status(fresh, DST_PLAN, None, now), UK).endswith("(ДТЕК, 03:50)")
 
@@ -531,17 +506,6 @@ def test_a_record_without_an_estimated_end() -> None:
     )
     assert line(stabilization, RU) == ("⚫ ДТЭК подтверждает: отключение по графику (ДТЭК, 11:58)")
 
-    expired = power_status(dtek(Phase.EXPIRED_UNCLEAR, found), PLAN, None, NOON)
-    assert line(expired, UK) == (
-        "❔ Запис про відключення зник, закінчення ще не підтверджено (ДТЕК, 11:58)"
-    )
-    assert line(expired, RU) == (
-        "❔ Запись об отключении пропала, окончание пока не подтверждено (ДТЭК, 11:58)"
-    )
-    assert pin_line(expired, RU) == (
-        "❔ Авария (ДТЭК): запись об отключении пропала, окончание пока не подтверждено"
-    )
-
 
 # --- The pin line ---------------------------------------------------------------------
 
@@ -550,6 +514,7 @@ def test_the_pin_line_is_only_for_a_real_outage() -> None:
     stabilization = record(OutageClass.STABILIZATION, kyiv(8, 13), kyiv(10, 30))
     cases = [
         dtek(Phase.EXPIRED_UNCLEAR, stabilization),
+        dtek(Phase.EXPIRED_UNCLEAR, record()),
         dtek(Phase.CLOSED, record()),
         dtek(),
         dtek(Phase.OPEN, record(), match=DtekMatch.AMBIGUOUS),
@@ -563,19 +528,16 @@ def test_the_pin_line_is_only_for_a_real_outage() -> None:
 
 @CATALOGS
 def test_the_longest_pin_line_fits_uncut(t: Texts) -> None:
-    """The longest reason, with both times on other days (the date is shown) in the month
+    """The longest reason, with the time on another day (the date is shown) in the month
     with the longest name of each language."""
     day = date(2026, 11, 28) if t.lang == "uk" else date(2026, 9, 28)
     far = datetime(day.year, day.month, day.day, 14, 51, tzinfo=KYIV)
     found = record(OutageClass.EMERGENCY_CITY, far - timedelta(hours=4), far)
     now = far + timedelta(days=2)
-    status = power_status(dtek(Phase.EXPIRED_UNCLEAR, found, checked_at=now), PLAN, None, now)
-    expired = pin_line(status, t)
-    assert expired is not None and not expired.endswith("…")
-    assert utf16_len(expired) <= MAX_PIN_UNITS
     status = power_status(dtek(Phase.OPEN, found, checked_at=now), PLAN, None, now)
     opened = pin_line(status, t)
-    assert opened is not None and utf16_len(opened) <= MAX_PIN_UNITS
+    assert opened is not None and not opened.endswith("…")
+    assert utf16_len(opened) <= MAX_PIN_UNITS
 
 
 def test_the_pin_line_is_cut_to_its_cap(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -599,7 +561,7 @@ def test_the_pin_line_has_no_clock() -> None:
     assert pin_line(one, RU) == pin_line(other, RU)
 
 
-# --- «🟢 Свет есть» only when everything says so ------------------------------------------
+# --- «🟢 Свет есть» exactly when the fresh data has no open record ----------------
 
 PHASES: list[tuple[Phase, DtekRecord | None]] = [
     (Phase.NONE, None),
@@ -621,7 +583,7 @@ PLANS: list[tuple[str, ScheduleDay, ScheduleDay | None, datetime]] = [
 ]
 
 
-def test_power_is_said_only_for_fresh_data_no_record_and_the_plan_on() -> None:
+def test_power_is_said_exactly_for_fresh_data_without_an_open_record() -> None:
     seen = 0
     for name, today, planned, now in PLANS:
         for fresh in (True, False):
@@ -636,8 +598,7 @@ def test_power_is_said_only_for_fresh_data_no_record_and_the_plan_on() -> None:
                     row is not None
                     and row.match is DtekMatch.OK
                     and fresh
-                    and row.state.phase in (Phase.NONE, Phase.CLOSED)
-                    and name == "on"
+                    and row.state.phase in (Phase.NONE, Phase.CLOSED, Phase.EXPIRED_UNCLEAR)
                 )
                 assert (status.kind is PowerKind.ON) is expected, (name, fresh, row)
                 for t in (UK, RU):

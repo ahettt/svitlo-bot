@@ -95,7 +95,7 @@ def test_the_light_answers_are_shown(written: str) -> None:
     one = item(shown, "One address")
     several = item(shown, "Two addresses")
     for t in (UK, RU):
-        assert t.POWER_PLAN_OFF.split("{")[0] in one
+        assert t.POWER_ON in one
         assert t.ADDRESS_NAME_DEFAULT not in one
         assert f"[{t.BTN_LIGHT}]  [{t.BTN_SETTINGS}]" in one
         assert f"<b>{t.ADDRESS_NAME_DEFAULT}</b>" in several

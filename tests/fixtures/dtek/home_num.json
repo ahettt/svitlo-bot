@@ -1,0 +1,117 @@
+{
+ "вул.  Погребський шлях": {
+  "result": true,
+  "data": {
+   "62": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV1.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "70": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV1.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "72": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV1.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "72А": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV1.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   }
+  },
+  "showCurOutageParam": true,
+  "showCurSchedule": true,
+  "showTableSchedule": true,
+  "showTablePlan": false,
+  "showTableFact": true,
+  "showUserGroup": false,
+  "updateTimestamp": "13:47 20.10.2026"
+ },
+ "вул. Котенка Сергія": {
+  "result": true,
+  "data": {
+   "21": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV11.1",
+     "GPV44.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "3": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV44.1",
+     "GPV11.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "7/А": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV44.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   },
+   "7": {
+    "sub_type": "",
+    "start_date": "",
+    "end_date": "",
+    "type": "",
+    "sub_type_reason": [
+     "GPV11.1",
+     "GPV44.1"
+    ],
+    "voluntarily": null,
+    "cek": null
+   }
+  },
+  "showCurOutageParam": true,
+  "showCurSchedule": true,
+  "showTableSchedule": true,
+  "showTablePlan": false,
+  "showTableFact": true,
+  "showUserGroup": false,
+  "updateTimestamp": "13:47 20.10.2026"
+ }
+}

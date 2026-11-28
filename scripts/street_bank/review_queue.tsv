@@ -1,0 +1,324 @@
+label	status	bank	level	candidate_districts	sources	matched	hints	name_conflict	suggested_bank	lists	note
+Дарницький р-н,вул. Весняна	hint	L	exact	Голосіївський	reg,x21	вулиця Весняна	дарницький р-н	yes		dtek,yasno	
+Дарницький,вул. Лісова	hint	L	exact	Оболонський	x21	вулиця Лісова	дарницький	yes		dtek,yasno	
+Святошинський р-н,вул. Садова 28	hint	R	exact	Дніпровський	x21	вулиця Садова 28	святошинський р-н	yes		dtek,yasno	
+вул. Виноградна (Осокорки)	hint	L	exact	Солом'янський	reg,x21	вулиця Виноградна	осокорки	yes		dtek,yasno	
+вул. Лінія 2 (Дніпровський р-н)	hint	L	exact	Оболонський	reg,x21	вулиця Лінія 2	дніпровський р-н	yes		dtek,yasno	
+вул. Лінія 4 (Дніпровський р-н)	hint	L	exact	Оболонський	reg,x21	вулиця Лінія 4	дніпровський р-н	yes		dtek,yasno	
+вул. Лісова (Бортничі)	hint	L	exact	Оболонський	x21	вулиця Лісова	бортничі	yes		dtek,yasno	
+вул. Монтажників (Дніпровський р-н)	hint	L	exact	Солом'янський	reg,x21	вулиця Монтажників	дніпровський р-н	yes		dtek,yasno	
+вул. Шевченка Тараса (Бортничі)	hint	L	exact_othertype	Оболонський,Шевченківський	reg,x21	бульвар Тараса Шевченка | бульвар Шевченка Тараса | площа Шевченка Тараса | провулок Шевченка Тараса	бортничі	yes		dtek,yasno	
+вул. Шевченка Тараса (Троєщина)	hint	L	exact_othertype	Оболонський,Шевченківський	reg,x21	бульвар Тараса Шевченка | бульвар Шевченка Тараса | площа Шевченка Тараса | провулок Шевченка Тараса	троєщина	yes		dtek,yasno	
+мас. Русанівські сади, пров. Садовий	hint	L	exact	Оболонський,Солом'янський	reg,x21	провулок Садовий	мас. русанівські сади	yes		dtek,yasno	
+пров. Горького, Троєщина	hint	L	former	Голосіївський	x21	провулок Горького	троєщина	yes		dtek,yasno	
+бул. Приймаченко	review	R	subset	Печерський	reg,x21	бульвар Приймаченко Марії				dtek,yasno	
+вул. Ігоревська	review	R	fuzzy	Подільський	reg,x21	вулиця Ігорівська				dtek	
+вул. Іринінська	review	R	fuzzy	Шевченківський	reg,x21	вулиця Ірининська				dtek	
+вул. Академіка Стражеско	review	R	fuzzy	Солом'янський	reg,x21	вулиця Стражеска Академіка				dtek,yasno	
+вул. Архипенка	review	R	subset	Оболонський	reg,x21	вулиця Архипенка Олександра				dtek	
+вул. Балакліївська	review	R	fuzzy	Шевченківський	reg,x21	вулиця Балаклієвська				dtek	
+вул. Бальзака Оноре	review	L	subset	Деснянський	reg,x21	вулиця Бальзака Оноре де				dtek	
+вул. Берлинського Максима	review	R	fuzzy	Шевченківський	reg,x21	вулиця Берлінського Максима				dtek	
+вул. Бута Павла	review	R	subset	Подільський	reg	вулиця Гетьмана Павла Бута				dtek,yasno	
+вул. Білаша	review	L	subset	Деснянський	x21	вулиця Білаша Олександра				dtek	
+вул. Велика Кільцева	review	R	exact_othertype	Оболонський	x21	дорога Велика Кільцева				dtek,yasno	
+вул. Винниченка	review	R	subset	Шевченківський	reg,x21	вулиця Володимира Винниченка				dtek	
+вул. Володимира Покотило	review	R	fuzzy	Святошинський	reg,x21	вулиця Покотила Володимира				dtek,yasno	
+вул. Вінграновського	review	L	subset	Дарницький	reg,x21	вулиця Вінграновського Миколи				dtek,yasno	
+вул. Гонти	review	R	subset	Шевченківський	reg,x21	вулиця Гонти Івана				dtek,yasno	
+вул. Добрининська	review	R	fuzzy	Оболонський	reg,x21	вулиця Добринінська				dtek	
+вул. Довбуша	review	L	subset	Дніпровський	reg,x21	вулиця Довбуша Олекси				dtek,yasno	
+вул. Докучаївська	review	R	fuzzy	Солом'янський	reg,x21	вулиця Докучаєвська				dtek	
+вул. Ейхельмана Професора	review	R	fuzzy	Святошинський	reg	вулиця Професова Ейхельмана				dtek,yasno	
+вул. Захисників	review	L	exact_othertype	Деснянський	x21	провулок Захисників				dtek,yasno	
+вул. Золочівська	review	R	fuzzy	Подільський	reg,x21	вулиця Золочевська				dtek	
+вул. Кавалерідзе	review	R	subset	Подільський	reg,x21	вулиця Кавалерідзе Івана				dtek,yasno	
+вул. Кармелюка	review	L	subset	Дніпровський	reg,x21	вулиця Кармелюка Устима				dtek,yasno	
+вул. Карпинського Академіка	review	R	fuzzy	Солом'янський	x21	вулиця Карпінського Академіка				dtek	
+вул. Коростеньська	review	R	fuzzy	Святошинський	reg,x21	вулиця Коростенська				dtek,yasno	
+вул. Корчака	review	R	subset	Шевченківський	reg,x21	вулиця Януша Корчака				dtek,yasno	
+вул. Крушельницької	review	L	subset	Дарницький	reg,x21	вулиця Крушельницької Соломії				dtek,yasno	
+вул. Лаврухіна	review	L	subset	Деснянський	reg,x21	вулиця Лаврухіна Миколи				dtek,yasno	
+вул. Липинського	review	R	subset	Шевченківський	reg,x21	вулиця В'ячеслава Липинського				dtek,yasno	
+вул. Лобановського Валерія	review	R	exact_othertype	Голосіївський,Солом'янський	reg,x21	проспект Лобановського Валерія				dtek,yasno	
+вул. Лятошинського	review	R	subset	Голосіївський	reg,x21	вулиця Лятошинського Композитора				dtek,yasno	
+вул. Майбороди	review	R	subset	Шевченківський	reg,x21	вулиця Майбороди Платона				dtek,yasno	
+вул. Максименка	review	R	subset	Оболонський	reg,x21	вулиця Максименка Федора				dtek,yasno	
+вул. Маланюка	review	L	subset	Дніпровський	reg,x21	вулиця Маланюка Євгена				dtek,yasno	
+вул. Малевича	review	R	subset	Голосіївський	reg,x21	вулиця Малевича Казимира				dtek,yasno	
+вул. Малишка	review	L	subset	Дніпровський	reg,x21	вулиця Малишка Андрія				dtek,yasno	
+вул. Миколайчука	review	L	subset	Дніпровський	reg,x21	вулиця Миколайчука Івана				dtek,yasno	
+вул. Мостищенська	review	L	fuzzy	Деснянський	reg,x21	вулиця Мостищанська				dtek	
+вул. Осьмака	review	L	subset	Дарницький	reg,x21	вулиця Кирила Осьмака				dtek,yasno	
+вул. Первомайського	review	R	subset	Печерський	reg,x21	вулиця Первомайського Леоніда				dtek,yasno	
+вул. Петлюри	review	R	subset	Шевченківський	reg,x21	вулиця Петлюри Симона				dtek,yasno	
+вул. Петрицького	review	R	subset	Святошинський	reg,x21	вулиця Петрицького Анатолія				dtek,yasno	
+вул. Печерська	review	R	exact_othertype	Печерський	reg,x21	площа Печерська				dtek,yasno	
+вул. Писаржевського	review	R	subset	Голосіївський	reg,x21	вулиця Писаржевського Академіка				dtek,yasno	
+вул. Попільнянська	review	R	fuzzy	Солом'янський	reg,x21	вулиця Попельнянська				dtek	
+вул. Піддубного	review	R	subset	Солом'янський	reg,x21	вулиця Піддубного Івана				dtek,yasno	
+вул. Рогнединська	review	R	fuzzy	Печерський	reg,x21	вулиця Рогнідинська				dtek	
+вул. Сагайдачного	review	R	subset	Подільський	reg,x21	вулиця Сагайдачного Петра				dtek,yasno	
+вул. Садовського	review	R	subset	Подільський	reg,x21	вулиця Садовського Миколи				dtek,yasno	
+вул. Салтикова-Щедрина,3/ Бойчука	review	R	fuzzy	Печерський	x21	вулиця Салтикова-Щедріна	3/ бойчука			dtek,yasno	
+вул. Святодуховська	review	L	fuzzy	Деснянський	reg	вулиця Святодухівська				dtek,yasno	
+вул. Сивашська	review	L	fuzzy	Дніпровський	reg,x21	вулиця Сиваська				dtek	
+вул. Симоненка	review	R	subset	Голосіївський	reg,x21	вулиця Симоненка Василя				dtek,yasno	
+вул. Скакуна	review	R	subset	Солом'янський	reg	вулиця Віталія Скакуна				dtek	
+вул. Скоропадського	review	R	subset	Голосіївський,Печерський,Солом'янський,Шевченківський	reg,x21	вулиця Гетьмана Павла Скоропадського | вулиця Скоропадського Павла				dtek,yasno	
+вул. Стальського	review	L	subset	Дніпровський	x21	вулиця Стальського Сулеймана				dtek,yasno	
+вул. Степанченка	review	R	subset	Святошинський	reg,x21	вулиця Степанченка Василя				dtek,yasno	
+вул. Сухомлинського	review	L	subset	Деснянський	reg,x21	вулиця Сухомлинського Василя				dtek,yasno	
+вул. Сікорського Ігоря	review	R	subset	Шевченківський	reg,x21	вулиця Сікорського Ігоря Авіаконструктора				dtek	
+вул. Толстого	review	L	exact_othertype	Дарницький	x21	провулок Толстого				dtek,yasno	
+вул. Чайковська	review	R	fuzzy	Святошинський	reg,x21	вулиця Чайківська				dtek,yasno	
+вул. Шевельова	review	L	subset	Дарницький	reg,x21	вулиця Шевельова Юрія				dtek,yasno	
+вул. Яблонської	review	R	subset	Солом'янський	reg,x21	вулиця Яблонської Тетяни				dtek,yasno	
+дорога Велика Окружна	review	R	exact_othertype	Святошинський	reg,x21	вулиця Велика Окружна				dtek,yasno	
+пров. Іпсилантієвський	review	R	fuzzy	Печерський	reg,x21	провулок Іпсилантіївський				dtek,yasno	
+пров. Беринди Павми	review	R	fuzzy	Печерський	reg,x21	провулок Памви Беринди				dtek,yasno	
+пров. Борецького	review	R	subset	Печерський	reg,x21	провулок Йова Борецького				dtek	
+пров. Валерія Лобановського	review	R	exact_othertype	Голосіївський,Солом'янський	reg,x21	проспект Лобановського Валерія				dtek,yasno	
+пров. Вороніної Окасани	review	R	fuzzy	Солом'янський	reg	провулок Оксани Вороніної				dtek	
+пров. Відрадний	review	R	exact_othertype	Святошинський,Солом'янський	reg,x21	проспект Відрадний				dtek	
+пров. Гуцала	review	R	subset	Печерський	reg,x21	провулок Євгена Гуцала				dtek	
+пров. Дніпровський	review	R	exact_othertype	Печерський	reg,x21	узвіз Дніпровський				dtek,yasno	
+пров. Докучаївський	review	R	fuzzy	Солом'янський	reg,x21	провулок Докучаєвський				dtek	
+пров. Золочівський	review	R	fuzzy	Подільський	reg,x21	провулок Золочевський				dtek	
+пров. Князя Ярополка Святослава	review	L	fuzzy	Дніпровський	reg	провулок Князя Ярополка Святославича				dtek,yasno	
+пров. Науки	review	R	exact_othertype	Голосіївський	reg,x21	проспект Науки				dtek,yasno	
+пров. Повітрофлотський	review	R	exact_othertype	Солом'янський,Шевченківський	x21	проспект Повітрофлотський				dtek,yasno	
+пров. Римського-Корсакова	review	R	exact_othertype	Голосіївський	x21	вулиця Римського-Корсакова				dtek	
+пров. Садовського	review	R	subset	Подільський	reg,x21	провулок Садовського Миколи				dtek,yasno	
+пров. Степана Бандери	review	R	exact_othertype	Оболонський,Подільський	reg,x21	проспект Степана Бандери				dtek,yasno	
+пров. Тихвинський	review	R	fuzzy	Голосіївський	x21	провулок Тихвінський				dtek	
+просп. Бажана	review	L	subset	Дарницький	reg,x21	проспект Бажана Миколи				dtek,yasno	
+просп. Гонгадзе	review	R	subset	Подільський	reg,x21	проспект Гонгадзе Георгія				dtek,yasno	
+просп. маршала Рокосовського	review	R	fuzzy	Оболонський	x21	проспект Рокоссовського Маршала				dtek,yasno	
+проїзд Кукурузний	review	R	fuzzy	Подільський	x21	проїзд Кукурудзяний				dtek	
+с-т Сілікатчик, вул. Садова-Набережна	review	L	fuzzy	Дніпровський	x21	вулиця Садово-Набережна	с-т сілікатчик			dtek,yasno	
+Садова 31	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 31				dtek,yasno	
+Садова 32	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 32				dtek,yasno	
+вул. 12-а Садова	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 12			R	dtek	
+вул. 15-а Садова	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 15				dtek	
+вул. 24-а Садова	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 24			R	dtek	
+вул. 5 Садова	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 5			R	dtek	
+вул. Інженерна	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Інженерна				dtek,yasno	
+вул. Абрикосова	ambiguous		exact	Дарницький,Оболонський,Подільський	reg,x21	вулиця Абрикосова			R	dtek,yasno	
+вул. Вишнева	ambiguous		exact	Дарницький,Оболонський,Святошинський,Солом'янський	reg,x21	вулиця Вишнева				dtek,yasno	
+вул. Гоголя	ambiguous		exact	Дарницький,Деснянський,Солом'янський	reg,x21	вулиця Гоголя				dtek,yasno	
+вул. Дачна	ambiguous		exact	Деснянський,Солом'янський	reg,x21	вулиця Дачна				dtek,yasno	
+вул. Деснянська	ambiguous		exact	Деснянський,Дніпровський,Солом'янський	reg,x21	вулиця Деснянська				dtek,yasno	
+вул. Джерельна	ambiguous		exact	Дарницький,Оболонський	reg,x21	вулиця Джерельна				dtek,yasno	
+вул. Дяченка	ambiguous		subset	Голосіївський,Дарницький	reg,x21	вулиця Архітектора Дяченка | вулиця Дяченка Івана			R	dtek,yasno	
+вул. Енергетиків	ambiguous		exact	Дніпровський,Солом'янський	reg,x21	вулиця Енергетиків			R	dtek,yasno	
+вул. Журавлина	ambiguous		exact	Дарницький,Солом'янський	reg,x21	вулиця Журавлина				dtek,yasno	
+вул. Залізнична	ambiguous		exact	Дніпровський,Солом'янський	reg,x21	вулиця Залізнична				dtek,yasno	
+вул. Зелена	ambiguous		exact	Дніпровський,Солом'янський,Шевченківський	reg,x21	вулиця Зелена			R	dtek,yasno	
+вул. Квіткова	ambiguous		exact	Дніпровський,Оболонський	reg,x21	вулиця Квіткова				dtek,yasno	
+вул. Квітнева	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Квітнева				dtek,yasno	
+вул. Кизилова	ambiguous		exact	Дарницький,Подільський	x21	вулиця Кизилова				dtek,yasno	
+вул. Кринична	ambiguous		exact	Дарницький,Солом'янський	reg,x21	вулиця Кринична			R	dtek,yasno	
+вул. Крута	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Крута			R	dtek,yasno	
+вул. Лазурна	ambiguous		exact	Голосіївський,Деснянський	reg,x21	вулиця Лазурна				dtek,yasno	
+вул. Липова	ambiguous		exact	Дарницький,Деснянський,Святошинський	x21	вулиця Липова				dtek,yasno	
+вул. Лугова	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Солом'янський	reg,x21	вулиця Лугова			R	dtek,yasno	
+вул. Лютнева	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Лютнева			R	dtek,yasno	
+вул. Лісна	ambiguous		exact	Дарницький,Оболонський	reg,x21	вулиця Лісна			R	dtek,yasno	
+вул. Малинова	ambiguous		exact	Дарницький,Подільський,Солом'янський	reg,x21	вулиця Малинова			L	dtek,yasno	
+вул. Миру	ambiguous		exact	Деснянський,Святошинський	reg,x21	вулиця Миру			R	dtek,yasno	
+вул. Мисливська	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Мисливська				dtek,yasno	
+вул. Мостова	ambiguous		exact	Дарницький,Солом'янський	reg,x21	вулиця Мостова			R	dtek,yasno	
+вул. Набережна	ambiguous		exact	Дарницький,Солом'янський	reg,x21	вулиця Набережна			L	dtek,yasno	
+вул. Нижній Вал	ambiguous		exact	Дарницький,Подільський	reg,x21	вулиця Нижній Вал			R	dtek,yasno	
+вул. Озерна	ambiguous		exact	Дарницький,Оболонський,Святошинський,Солом'янський	reg,x21	вулиця Озерна			R	dtek,yasno	
+вул. Олександрівська	ambiguous		exact	Деснянський,Шевченківський	reg,x21	вулиця Олександрівська				dtek,yasno	
+вул. Переяславська	ambiguous		exact	Дарницький,Подільський	reg,x21	вулиця Переяславська			R	dtek,yasno	
+вул. Польова	ambiguous		exact	Дарницький,Деснянський,Солом'янський	reg,x21	вулиця Польова				dtek,yasno	
+вул. Приозерна	ambiguous		exact	Дарницький,Оболонський	reg,x21	вулиця Приозерна				dtek,yasno	
+вул. Промениста	ambiguous		exact	Деснянський,Солом'янський	reg,x21	вулиця Промениста				dtek,yasno	
+вул. Промислова	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Промислова			R	dtek,yasno	
+вул. Північна	ambiguous		exact	Дніпровський,Оболонський	reg,x21	вулиця Північна				dtek,yasno	
+вул. Підбірна	ambiguous		exact	Голосіївський,Дарницький	reg,x21	вулиця Підбірна			R	dtek,yasno	
+вул. Садова	ambiguous		exact	Голосіївський,Дарницький,Деснянський,Дніпровський,Оболонський,Печерський,Солом'янський	reg,x21	вулиця Садова			R	dtek,yasno	
+вул. Садова (Новосілки)	ambiguous		exact	Голосіївський,Дарницький,Деснянський,Дніпровський,Оболонський,Печерський,Солом'янський	reg,x21	вулиця Садова	новосілки			dtek,yasno	
+вул. Садова 1	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 1			R	dtek	
+вул. Садова 10	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 10			R	dtek	
+вул. Садова 11	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 11				dtek	
+вул. Садова 12	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 12			R	dtek	
+вул. Садова 13	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 13			R	dtek	
+вул. Садова 14	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 14				dtek	
+вул. Садова 15	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 15				dtek	
+вул. Садова 16	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 16			R	dtek	
+вул. Садова 17	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 17				dtek	
+вул. Садова 18	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 18				dtek	
+вул. Садова 2	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 2			R	dtek	
+вул. Садова 21	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 21			R	dtek	
+вул. Садова 22	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 22			R	dtek	
+вул. Садова 23	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 23			R	dtek	
+вул. Садова 24	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 24			R	dtek	
+вул. Садова 25	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 25				dtek	
+вул. Садова 3	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 3			R	dtek	
+вул. Садова 30	ambiguous		exact	Дніпровський,Святошинський	x21	вулиця Садова 30			R	dtek,yasno	
+вул. Садова 31	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 31			R	dtek	
+вул. Садова 32	ambiguous		exact	Дніпровський,Святошинський	reg,x21	вулиця Садова 32				dtek,yasno	
+вул. Садова 33	ambiguous		exact	Дніпровський,Святошинський	x21	вулиця Садова 33				dtek,yasno	
+вул. Садова 34	ambiguous		exact	Дніпровський,Святошинський	x21	вулиця Садова 34				dtek	
+вул. Садова 4	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 4			R	dtek	
+вул. Садова 40	ambiguous		exact	Дарницький,Святошинський	x21	вулиця Садова 40			R	dtek	
+вул. Садова 41	ambiguous		exact	Дарницький,Святошинський	reg,x21	вулиця Садова 41			R	dtek	
+вул. Садова 5	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 5			R	dtek	
+вул. Садова 6	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 6			R	dtek	
+вул. Садова 7	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Святошинський	x21	вулиця Садова 7				dtek	
+вул. Садова 8	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 8			R	dtek	
+вул. Садова 9	ambiguous		exact	Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 9				dtek	
+вул. Сонячна	ambiguous		exact	Дніпровський,Шевченківський	reg,x21	вулиця Сонячна				dtek,yasno	
+вул. Соснова	ambiguous		exact	Дарницький,Деснянський,Святошинський	reg,x21	вулиця Соснова				dtek,yasno	
+вул. Трояндова	ambiguous		exact	Дарницький,Солом'янський	reg,x21	вулиця Трояндова				dtek,yasno	
+вул. Українки Лесі	ambiguous		exact	Деснянський,Подільський	reg,x21	вулиця Лесі Українки			R	dtek,yasno	
+вул. Франка	ambiguous		subset	Дарницький,Шевченківський	reg,x21	вулиця Франка Івана				dtek,yasno	
+вул. Франка Івана	ambiguous		exact	Дарницький,Шевченківський	reg,x21	вулиця Франка Івана			R	dtek,yasno	
+вул. Хмельницького Богдана	ambiguous		exact	Деснянський,Шевченківський	reg,x21	вулиця Хмельницького Богдана			R	dtek,yasno	
+вул. Хотянівська	ambiguous		exact	Деснянський,Оболонський	reg,x21	вулиця Хотянівська			R	dtek,yasno	
+вул. Центральна	ambiguous		exact	Дарницький,Дніпровський,Оболонський,Шевченківський	reg,x21	вулиця Центральна			R	dtek,yasno	
+вул. Шевченка	ambiguous		exact	Дарницький,Деснянський,Солом'янський	reg,x21	вулиця Шевченка				dtek,yasno	
+вул. Шкільна	ambiguous		exact	Голосіївський,Дарницький,Святошинський,Солом'янський	reg,x21	вулиця Шкільна				dtek,yasno	
+майдан Лесі Українки	ambiguous		exact_othertype	Деснянський,Печерський,Подільський	reg,x21	бульвар Лесі Українки | вулиця Лесі Українки | площа Лесі Українки				dtek,yasno	
+пров. Інженерний	ambiguous		exact	Дарницький,Печерський	reg,x21	провулок Інженерний				dtek,yasno	
+пров. Будівельників	ambiguous		exact	Дніпровський,Святошинський	reg,x21	провулок Будівельників				dtek,yasno	
+пров. Кленовий	ambiguous		exact	Деснянський,Печерський	reg,x21	провулок Кленовий				dtek,yasno	
+с-т Арсеналець-1, вул. Садова 34	ambiguous		exact	Дніпровський,Святошинський	x21	вулиця Садова 34	с-т арсеналець-1			dtek,yasno	
+сдк Орхідея-3, вул. Зелена	ambiguous		exact	Дніпровський,Солом'янський,Шевченківський	reg,x21	вулиця Зелена	сдк орхідея-3			dtek,yasno	
+4-й провулок Вітовецький	unmatched		none							dtek,yasno	
+Лінія 2, КДТ Чорнобилець	unmatched		none				кдт чорнобилець			yasno	
+Лінія 2, КДТЧорнобилець	unmatched		none				кдтчорнобилець			dtek	
+Лінія 9	unmatched		none							dtek,yasno	
+Редьки хутір	unmatched		none							dtek	
+Синьоозерна 14	unmatched		none							dtek,yasno	
+вул. 1-го Травня	unmatched		none							dtek,yasno	
+вул. 8-го Березня	unmatched		none							dtek,yasno	
+вул. Ідейна	unmatched		none							dtek	
+вул. Іоана Павла 2-го	unmatched		none							dtek,yasno	
+вул. Абрикосова 10	unmatched		none							dtek,yasno	
+вул. Абрикосова 11	unmatched		none							dtek	
+вул. Абрикосова 12	unmatched		none							dtek,yasno	
+вул. Абрикосова 13	unmatched		none							dtek,yasno	
+вул. Абрикосова 2	unmatched		none							dtek,yasno	
+вул. Абрикосова 4	unmatched		none							dtek,yasno	
+вул. Абрикосова 5	unmatched		none							dtek	
+вул. Абрикосова 9	unmatched		none							dtek	
+вул. Антоненко-Давидовича	unmatched		none							dtek,yasno	
+вул. Василя Сурікова	unmatched		none							dtek,yasno	
+вул. Васнєцова	unmatched		none							dtek	
+вул. Воробйова Геннадія Генерала	unmatched		none							dtek,yasno	
+вул. Воскресенські сади	unmatched		none							dtek,yasno	
+вул. Газопровідна 2	unmatched		none							dtek,yasno	
+вул. Газопровідна 5	unmatched		none							dtek,yasno	
+вул. Газопровідна 5 (СТ Дружба )	unmatched		none				ст дружба			yasno	
+вул. Газопровідна 5 (СТ Дружба)	unmatched		none				ст дружба			dtek	
+вул. Герасименка Костя	unmatched		none							dtek,yasno	
+вул. Доківська	unmatched		none							dtek	
+вул. Ентузіастів 11	unmatched		none							dtek,yasno	
+вул. Ентузіастів 13	unmatched		none							dtek,yasno	
+вул. Кальвільна 38 (СТ Дружба)	unmatched		none				ст дружба			dtek,yasno	
+вул. Кальвільна 40	unmatched		none							dtek,yasno	
+вул. Качина	unmatched		none							dtek	
+вул. Квартальна	unmatched		none							dtek,yasno	
+вул. Кедрова	unmatched		none							dtek	
+вул. Кришталева	unmatched		none							dtek	
+вул. Лобановського	unmatched		none							dtek,yasno	
+вул. Масловка 5	unmatched		none							dtek	
+вул. Мечникова	unmatched		none							dtek	
+вул. Мліївська	unmatched		none							dtek	
+вул. Мікешина	unmatched		none							dtek	
+вул. Міклухо-Маклая	unmatched		none							dtek	
+вул. Набережно-Рибальська дорога	unmatched		none							dtek,yasno	
+вул. Нагорна	unmatched		none							dtek	
+вул. Новонаводницька	unmatched		none							dtek,yasno	
+вул. Ожинова (СК Вікторія )	unmatched		none				ск вікторія			yasno	
+вул. Ожинова (СК Вікторія)	unmatched		none				ск вікторія			dtek	
+вул. Оксамитова	unmatched		none							dtek	
+вул. Передмісна Слобідка	unmatched		none							dtek	
+вул. Плютовська	unmatched		none							dtek	
+вул. Погребський шлях	unmatched		none							dtek	
+вул. Променева	unmatched		none							dtek	
+вул. Пісчана	unmatched		none							dtek	
+вул. Ранкова	unmatched		none							dtek	
+вул. Садова 184	unmatched		none							dtek	
+вул. Садова 186	unmatched		none							dtek	
+вул. Садова 187	unmatched		none							dtek	
+вул. Садова 210	unmatched		none							dtek	
+вул. Садова 211	unmatched		none							dtek	
+вул. Садова 212	unmatched		none							dtek	
+вул. Садова 213	unmatched		none							dtek	
+вул. Садова 39	unmatched		none							dtek	
+вул. Синьоозерна 10	unmatched		none							dtek,yasno	
+вул. Синьоозерна 14	unmatched		none							dtek,yasno	
+вул. Синьоозерна 18	unmatched		none							dtek,yasno	
+вул. Синьоозерна 6	unmatched		none							dtek,yasno	
+вул. Синьоозерна 8	unmatched		none							dtek,yasno	
+вул. Службова	unmatched		none							dtek	
+вул. Стеценка 28	unmatched		none							dtek,yasno	
+вул. Стеценка 28 (СТ Артемівець )	unmatched		none				ст артемівець			yasno	
+вул. Стеценка 28 (СТАртемівець)	unmatched		none				стартемівець			dtek	
+вул. Сунична	unmatched		none							dtek,yasno	
+вул. Удитинська	unmatched		none							dtek	
+вул. Чайки Валентини	unmatched		none							dtek,yasno	
+вул. Шалімова Академіка	unmatched		none							dtek,yasno	
+вул. Щусєва Академіка	unmatched		none							dtek,yasno	
+земельна ділянка СТ Нивки	unmatched		none				ст нивки			yasno	
+земельна ділянка СТНивки	unmatched		none							dtek	
+лін. 1-ша (смт. Водогін)	unmatched		none				смт. водогін			dtek	
+масив Пегетина гора, вул. Ідейна	unmatched		none				масив пегетина гора			dtek,yasno	
+пров. 3-й Франка	unmatched		none							dtek,yasno	
+пров. 4-й Франка	unmatched		none							dtek,yasno	
+пров. Антонича Богдана-Ігора	unmatched		none							dtek	
+пров. Богдана-Ігоря Антонича	unmatched		none							dtek	
+пров. Болградський	unmatched		none							dtek	
+пров. Вітовецький	unmatched		none							dtek	
+пров. Зимовий	unmatched		none							dtek	
+пров. Кривцова Максима	unmatched		none							dtek	
+пров. Медичний	unmatched		none							dtek	
+пров. Ніжинський	unmatched		none							dtek,yasno	
+пров. Обсерваторний	unmatched		none							dtek,yasno	
+пров. Совський	unmatched		fuzzy	Дніпровський	reg,x21	провулок Сновський				dtek,yasno	the weak fuzzy match to пров. Сновський (Дніпровський) is wrong; ask the user
+пров. Хортицький 9	unmatched		none							dtek,yasno	
+пров. Цвітковського Дмитра	unmatched		none							dtek,yasno	
+пров. Ювілейний	unmatched		none							dtek	
+ріг Нижній Вал/Межигірська	unmatched		none							dtek,yasno	
+с-т Звя'язківець	unmatched		none							dtek	
+с-т Озон	unmatched		none							dtek	
+сел. Перемоги	unmatched		none							dtek,yasno	
+урочище Моложі	unmatched		none							dtek	
+урочище Передмостова Слобідка	unmatched		none							dtek,yasno	
+шлях Погребський шлях	unmatched		none							dtek	
+шосе Мінське	unmatched		none							dtek,yasno	
+Дарн. р-н, вул. Озерна, с. Гнідин	outside	L	exact	Дарницький,Оболонський,Святошинський,Солом'янський	reg,x21	вулиця Озерна	дарн. р-н | с. гнідин			dtek,yasno	
+Дарницький, - за межами с. Гнідин	outside	L	empty				дарницький | - за межами с. гнідин			dtek,yasno	
+Києво-Свят р-н, вул. Озерна	outside	R	exact	Дарницький,Оболонський,Святошинський,Солом'янський	reg,x21	вулиця Озерна	києво-свят р-н			dtek,yasno	
+Києво-Святошинський, вул. Т.Шевченка	outside	R	none				києво-святошинський			dtek,yasno	
+Києво-Святошинський, вул. Шевченка	outside	R	exact	Дарницький,Деснянський,Солом'янський	reg,x21	вулиця Шевченка	києво-святошинський			dtek,yasno	
+Києво-Святошинський,вул. І.Франка	outside	R	subset	Дарницький,Шевченківський	reg,x21	вулиця Франка Івана	києво-святошинський			dtek,yasno	
+Святош. р-н,Садова 3,Коцюбинське	outside	R	exact	Дарницький,Дніпровський,Оболонський,Святошинський	reg,x21	вулиця Садова 3	святош. р-н | коцюбинське			dtek,yasno	
+вул. 3-я Борова, с. Гнідин	outside	L	none				с. гнідин			dtek,yasno	
+вул. Авіаційна (с. Гнідин)	outside	L	none				с. гнідин			dtek,yasno	
+вул. Борова, с. Гнідин	outside	L	exact	Дарницький	reg,x21	вулиця Борова	с. гнідин			dtek,yasno	
+вул. Вінніченка , Петр. Борщ.	outside	R	none				петр. борщ			dtek	
+вул. Горького,Петр. Борщагівка	outside	R	former	Дарницький,Деснянський,Солом'янський	x21	вулиця Горького	петр. борщагівка			dtek,yasno	
+вул. Друга Борова, с. Гнідин	outside	L	none				с. гнідин			dtek,yasno	
+вул. Заньковецької, с. Чайки	outside	R	exact	Печерський	reg,x21	вулиця Заньковецької	с. чайки			dtek,yasno	
+вул. Левадна, с. Гнідин	outside	L	exact	Дарницький	reg,x21	вулиця Левадна	с. гнідин			dtek,yasno	
+вул. Лесі Українки,Петр. Борщаг	outside	R	exact	Деснянський,Подільський	reg,x21	вулиця Лесі Українки	петр. борщаг			dtek,yasno	
+вул. Липки, 6, с. Гнідин	outside	L	none				6 | с. гнідин			dtek,yasno	
+вул. Любимівська (Чайка)	outside	R	exact	Оболонський,Святошинський	reg,x21	вулиця Любимівська	чайка			dtek,yasno	
+вул. Мисливська, с. Гнідин	outside	L	exact	Голосіївський,Дарницький	reg,x21	вулиця Мисливська	с. гнідин			dtek,yasno	
+вул. Нечуя-Левицького, с. Чайки	outside	R	exact	Солом'янський	reg,x21	вулиця Нечуя-Левицького	с. чайки			dtek,yasno	
+вул. Панаса Мирного,Петр. Борщ.	outside	R	exact	Печерський	reg,x21	вулиця Панаса Мирного	петр. борщ			dtek,yasno	
+вул. Панаса Мирного,с. Чайки	outside	R	exact	Печерський	reg,x21	вулиця Панаса Мирного	с. чайки			dtek,yasno	
+вул. Паркова, с. Хотів	outside	R	exact	Подільський	reg,x21	вулиця Паркова	с. хотів			dtek,yasno	
+вул. Перша Борова, с. Гнідин	outside	L	none				с. гнідин			dtek,yasno	
+вул. Соборна, с. Петр. Борщаг. (Леніна)	outside	R	exact	Дарницький	x21	вулиця Соборна	леніна | с. петр. борщаг			dtek,yasno	
+вул. Яблунева, с. Соф. Борщ.	outside	R	exact	Солом'янський	reg,x21	вулиця Яблунева	с. соф. борщ			dtek,yasno	
+за межами с. Гнідин	outside	L	empty				за межами с. гнідин			dtek,yasno	
+пров. Ветеранський, смт. Козин	outside	R	none				смт. козин			dtek	
+смт Козин (СТВетеран-2)	outside	R	empty				стветеран-2 | смт козин			dtek	

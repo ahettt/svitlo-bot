@@ -1,0 +1,33 @@
+# Secrets and private notes — never commit
+.env
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime data
+data/
+*.db
+*.sqlite3
+*.log
+
+# History CSV exports (scripts/export_history.py --out default)
+exports/
+
+# Street-bank build cache (downloaded KMDA register.csv)
+scripts/street_bank/.cache/
+
+# OS / IDE / local tools
+.DS_Store
+.idea/
+.vscode/

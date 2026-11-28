@@ -1,0 +1,32 @@
+{
+  "остр.  Труханів": {
+    "bank": "L",
+    "district": null,
+    "note": "Труханів острів is a left-bank island; no source lists it"
+  },
+  "парк Дружби народів": {
+    "bank": "L",
+    "district": "Деснянський",
+    "note": "парк «Муромець»; the name match to бульвар Дружби Народів (Печерський) is wrong"
+  },
+  "шосе Житомирське": {
+    "bank": "R",
+    "district": null,
+    "note": "Житомирське шосе leaves Kyiv westwards; no source lists it"
+  },
+  "шосе  15-й км Житомирського": {
+    "bank": "R",
+    "district": null,
+    "note": "15th km of Житомирське шосе, west of the city"
+  },
+  "шосе 21-й км Столичного": {
+    "bank": "R",
+    "district": null,
+    "note": "21st km of Столичне шосе, south along the right bank"
+  },
+  "пров. Совський": {
+    "bank": null,
+    "district": null,
+    "note": "the weak fuzzy match to пров. Сновський (Дніпровський) is wrong; ask the user"
+  }
+}

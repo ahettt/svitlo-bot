@@ -1,0 +1,37 @@
+# The image needs only pyproject.toml, uv.lock and src/ (see Dockerfile).
+# Keep everything else out of the build context, above all secrets and the DB:
+# on the server, .env and data/ sit right next to the compose file.
+
+# Secrets
+.env
+.env.*
+*.session
+*.session-journal
+
+# Runtime data
+data/
+*.db
+*.sqlite3
+*.log
+
+# Repo, docs, tests and tooling
+.git
+.gitignore
+.dockerignore
+tests/
+scripts/
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+**/.DS_Store
+
+# Deploy files
+Dockerfile
+docker-compose.yml
+REVISION
+deploys.log

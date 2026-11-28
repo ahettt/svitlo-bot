@@ -1,0 +1,19 @@
+name: svitlo-bot
+
+services:
+  svitlo-bot:
+    build: .
+    image: svitlo-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    # No published ports: the bot uses long polling, nothing connects to it.
+    init: true # tini as PID 1 hands SIGTERM to python
+    # On SIGTERM the bot stops polling and waits up to 10 s for running jobs.
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

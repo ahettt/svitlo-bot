@@ -1,0 +1,52 @@
+[project]
+name = "svitlo"
+version = "0.1.0"
+description = "Telegram bot for Kyiv power-outage schedules"
+authors = [
+    { name = "Anton Bondar", email = "149574735+ahettt@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.13,<4",
+    "aiosqlite>=0.22.1",
+    "apscheduler>=3.10,<4",
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.28.1",
+    "pydantic-settings>=2.15.0",
+    "tzdata>=2026.5",
+]
+
+[project.scripts]
+svitlo = "svitlo.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "svitlo"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.17.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Research prototype kept verbatim for reference; scripts/street_bank/build.py replaces it.
+# ai-docs and docs are prose: ruff would otherwise format the Python snippets in Markdown.
+extend-exclude = ["scripts/street_bank/prototype", "ai-docs", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+# Cyrillic UI/source text is expected (RUF00x); SIM300 misfires on `x == Path(...)`.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM300"]
